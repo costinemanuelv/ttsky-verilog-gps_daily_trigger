@@ -1,47 +1,19 @@
-# Sample testbench for a Tiny Tapeout project
+# GPS daily trigger testbench
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+The cocotb test exercises the Tiny Tapeout top module, including target configuration, UART reception of a checksum-valid `$GPRMC` sentence, PPS association, trigger generation, checksum error reporting, invalid-fix reporting, error clearing, and invalid configuration handling.
 
-## Setting up
-
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
-
-## How to run
-
-To run the RTL simulation:
+Run the RTL test with:
 
 ```sh
 make -B
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+The RTL wrapper uses reduced simulation-only parameters: a 1 MHz clock, 100 kbaud UART, and a 1 ms trigger pulse. The synthesised top-module defaults remain 50 MHz, 9600 baud, and 50 ms.
 
-Then run:
+After hardening, copy the generated gate-level netlist to `test/gate_level_netlist.v` and run:
 
 ```sh
 make -B GATES=yes
 ```
 
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+The gate-level test is intentionally limited to reset, pin directions, and target configuration to keep simulation time reasonable.

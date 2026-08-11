@@ -1,4 +1,5 @@
-//`default_nettype none
+// SPDX-FileCopyrightText: 2026 Costin-Emanuel Vasile
+// SPDX-License-Identifier: Apache-2.0
 
 // Compact synthesizable 8-N-1 UART receiver.
 // CLK_FREQ_HZ must match the frequency applied to clk_i.
@@ -111,4 +112,3 @@ module uart_rx_compact #(
     end
 endmodule
 
-`default_nettype wire

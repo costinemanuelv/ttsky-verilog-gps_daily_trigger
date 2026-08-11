@@ -1,4 +1,5 @@
-//`default_nettype none
+// SPDX-FileCopyrightText: 2026 Costin-Emanuel Vasile
+// SPDX-License-Identifier: Apache-2.0
 
 // Compact streaming parser for $GPRMC (and optionally $GNRMC).
 //
@@ -285,4 +286,3 @@ module nmea_rmc_time_parser #(
     end
 endmodule
 
-`default_nettype wire
