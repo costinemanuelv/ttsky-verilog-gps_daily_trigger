@@ -11,13 +11,13 @@ project:
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_gps_daily_trigger"
+  top_module:  "tt_um_costinemanuelv_gps_daily_trigger"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
-    - "tt_um-gps_daily_trigger.sv"
+    - "tt_um_costinemanuelv_gps_daily_trigger.sv"
     - "uart_rx_compact.sv"
     - "nmea_rmc_time_parser.sv"
     - "gps_daily_trigger_core.sv"
